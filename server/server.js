@@ -47,6 +47,13 @@ io.on("connection", (socket) => {
 
 // Middleware setup
 app.use(express.json({ limit: "4mb" }));
+app.use((req, res, next) => {
+    res.setHeader(
+        "Content-Security-Policy",
+        "default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' http://localhost:5173 https://chat-app-eight-tau-61.vercel.app"
+    );
+    next();
+});
 app.use(
     cors({
         origin:[ "http://localhost:5173",
