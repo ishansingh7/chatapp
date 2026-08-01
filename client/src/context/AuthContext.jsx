@@ -3,7 +3,9 @@ import axios from "axios";
 import toast from "react-hot-toast";
 import { io } from "socket.io-client";
 
-const backendUrl = import.meta.env.VITE_BACKEND_URL;
+const backendUrl = import.meta.env.PROD && import.meta.env.VITE_API_URL
+    ? import.meta.env.VITE_API_URL
+    : import.meta.env.VITE_BACKEND_URL;
 axios.defaults.baseURL = backendUrl;
 axios.defaults.withCredentials = true;
 

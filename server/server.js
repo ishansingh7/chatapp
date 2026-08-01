@@ -2,6 +2,8 @@ import express from "express";
 import "dotenv/config";
 import cors from "cors";
 import http from "http";
+import path from "path";
+import { fileURLToPath } from "url";
 import { connectDB } from "./lib/db.js";
 import userRouter from "./routes/userRoutes.js";
 import messageRouter from "./routes/messageRouters.js";
@@ -10,16 +12,25 @@ import dns from "dns";
 
 dns.setServers(["8.8.8.8"]);
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const clientBuildPath = path.join(__dirname, "../client/dist");
+
 // create express app and HTTP server
-const app =express();
+const app = express();
 const server = http.createServer(app);
 
 
 // Initialize socket.io server
 export const io = new Server(server, {
     cors: {
-        origin: "https://chat-app-eight-tau-61.vercel.app",
-            credentials: true }
+        origin: [
+            "http://localhost:5173",
+            "https://chat-app-eight-tau-61.vercel.app",
+            "https://chat-app-rho-bice.vercel.app"
+        ],
+        credentials: true,
+    }
 });
 
 // Store online users
@@ -56,9 +67,11 @@ app.use((req, res, next) => {
 });
 app.use(
     cors({
-        origin:[ "http://localhost:5173",
-
-        "https://chat-app-eight-tau-61.vercel.app"],
+        origin:[
+            "http://localhost:5173",
+            "https://chat-app-eight-tau-61.vercel.app",
+            "https://chat-app-rho-bice.vercel.app"
+        ],
         credentials: true,
     })
 );
